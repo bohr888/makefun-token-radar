@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols, ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>LAUNCH RADAR</h1>
+      <p class="tagline">Every protocol that has not launched a token yet, ranked by what its token would be worth.</p>
+    </div>
+    <div class="masthead-stats" id="masthead-stats"></div>
+  </div>
+</header>
+
+<main id="app">
+  <section id="board-view">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+      <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="status" aria-label="Filter by list">
+        <option value="">All ranked protocols</option>
+        <option value="watchlist">Watchlist only</option>
+        <option value="early">Below the floor only</option>
+      </select>
+      <select id="sort" aria-label="Sort by">
+        <option value="value">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="change">Sort: 7-day change</option>
+        <option value="age">Sort: longest without a token</option>
+      </select>
+    </div>
+    <p class="filter-note" id="filter-note"></p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th data-sort="rank">#</th>
+            <th data-sort="name">Protocol</th>
+            <th data-sort="category">Category</th>
+            <th data-sort="chains">Chains</th>
+            <th data-sort="tvl" class="num">TVL</th>
+            <th data-sort="change" class="num">7d</th>
+            <th data-sort="value" class="num">Implied value</th>
+            <th>List</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section id="detail-view" hidden>
+    <p><a href="?view=board" id="back-link">← Back to the board</a></p>
+    <div id="detail"></div>
+  </section>
+
+  <section id="launched-view">
+    <h2>Already launched — the yardstick</h2>
+    <p class="muted">The implied values above are priced off these protocols, whose tokens already trade: each row shows the market cap the market actually pays per dollar of TVL. A pre-token protocol is worth its TVL times its category's median of this ratio.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+        <tbody id="launched-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="method"></p>
+  <p class="muted">Implied value is this radar's own claim, from the snapshot's figures alone: it does not predict whether or when a protocol issues a token. Snapshot as of <span id="as-of"></span>. Farm plans are a reader's checklist, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
